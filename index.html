@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<head>
+<title>Guess The Number</title>
+<style>
+body{
+    background-image: url(https://tse4.mm.bing.net/th/id/OIP.ZFp2Ky6YBdIr-bzT0N7AvgHaE7?r=0&rs=1&pid=ImgDetMain&o=7&rm=3);
+    background-repeat:no-repeat;
+    background-size: cover;
+    font-family: arial;
+}
+button{
+    background-color: darkorchid;
+    color: white;
+    margin: 10px;
+    padding: 5px;
+    border-radius:10px ;
+    border:none;
+}
+input{
+    width: 300px;
+}
+h1{
+    color: #471396;
+}
+h2{
+    color: #7A1CAC;
+}
+
+</style>
+</head>
+<body>
+<center>    
+<h1>Guess The Number Game</h1>
+<h2>Guess a number between 1 and 10:</h2>
+<input type="number" id="guessinput" min="1" max="10">
+<br>
+<button onclick="checkNumber()">Submit Guess</button>
+<h3 id="message"></h3>
+</center>
+<script>   
+let randomnumber = Math.floor(Math.random() * 10)+1;
+function checkNumber(){
+let inputval = Number(document.getElementById("guessinput").value);
+if(!inputval){
+    document.getElementById("message").innerHTML = "Please Enter A Number";
+    document.getElementById("message").style.color = "red";
+}
+else if(inputval === randomnumber){
+    document.getElementById("message").innerHTML = "You Guessed Correctly !Good Job!";
+    document.getElementById("message").style.color = "green";
+}
+else if(inputval < randomnumber){
+    document.getElementById("message").innerHTML = "Too low.Try again please";
+    document.getElementById("message").style.color = "orange";
+}
+else{
+    document.getElementById("message").innerHTML = "Too high.Try again please";
+    document.getElementById("message").style.color = "orange";
+}
+}
+    </script>
+</body>
+</html>
